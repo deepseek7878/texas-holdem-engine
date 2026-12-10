@@ -1,5 +1,5 @@
 A high-performance poker engine designed for real-time gameplay and simulation.
-# Texas Hold'em Poker Engine—德州源码|德州私人局|德州俱乐部源码|wpk|专业德州扑克游戏引擎
+# Texas Hold'em Poker Engine—德州源码|德州私人局|德州俱乐部源码|wpk|专业德州扑克游戏
 [English](README.en.md) | [繁體中文](README.zh-TW.md) | [GitHub Pages](https://deepseek7878.github.io/texas-holdem-engine/)
 
 [![GitHub stars](https://img.shields.io/github/stars/deepseek7878/texas-holdem-engine?style=for-the-badge)](https://github.com/deepseek7878/texas-holdem-engine)
