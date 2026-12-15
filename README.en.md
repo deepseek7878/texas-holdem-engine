@@ -1,89 +1,156 @@
-# Texas Hold'em Poker Engine Source Code
+<div align="center">
 
-[简体中文](README.md) | [繁體中文](README.zh-TW.md) | [GitHub Pages](https://deepseek7878.github.io/texas-holdem-engine/)
+# Texas Hold'em Poker Engine — C++ / TARS Game Server Source Code
 
-Texas Hold'em Poker Engine is a high-performance poker game engine source-code project for multiplayer poker games, private tables, club rooms, lobby games, tournament events, equity simulation and AI training environments.
+**Real-time multiplayer poker server in C++ · PushServer · Player state management · .tars protocols · MIT License**
 
-The project covers the core Texas Hold'em game flow, including dealing, betting rounds, check, call, raise, fold, all-in, side pots, hand evaluation, player state, table state, event push and multi-table management.
+[Live docs site](https://deepseek7878.github.io/texas-holdem-engine/) · [Features](https://deepseek7878.github.io/texas-holdem-engine/features.html) · [Architecture](https://deepseek7878.github.io/texas-holdem-engine/architecture.html) · [Deployment](https://deepseek7878.github.io/texas-holdem-engine/deployment.html) · [FAQ](https://deepseek7878.github.io/texas-holdem-engine/faq.html)
 
-> Compliance note: Use this project only within lawful regions and lawful business scopes. It is suitable for game development, rule-engine research, simulation, education and commercial system architecture reference.
+[![GitHub stars](https://img.shields.io/github/stars/deepseek7878/texas-holdem-engine?style=for-the-badge)](https://github.com/deepseek7878/texas-holdem-engine/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/deepseek7878/texas-holdem-engine?style=for-the-badge)](https://github.com/deepseek7878/texas-holdem-engine/network/members)
+[![GitHub issues](https://img.shields.io/github/issues/deepseek7878/texas-holdem-engine?style=for-the-badge)](https://github.com/deepseek7878/texas-holdem-engine/issues)
+[![License](https://img.shields.io/github/license/deepseek7878/texas-holdem-engine?style=for-the-badge)](https://github.com/deepseek7878/texas-holdem-engine/blob/main/LICENSE)
+[![Site](https://img.shields.io/badge/site-online-16a34a?style=for-the-badge)](https://deepseek7878.github.io/texas-holdem-engine/)
 
-## SEO Keywords
+</div>
 
-- Texas Hold'em poker source code
-- Texas Hold'em poker engine
-- poker engine source code
-- multiplayer poker game source code
-- online poker software
-- poker club source code
-- poker tournament platform
-- hand evaluator
-- equity calculator
-- Monte Carlo poker simulation
-- AI poker training environment
+---
 
-## Key Features
+[简体中文](README.md) | [繁體中文](README.zh-TW.md)
 
-| Module | Description |
-|---|---|
-| Full game flow | Pre-flop, flop, turn, river and showdown |
-| Betting system | Check, bet, call, raise, fold and all-in |
-| Hand evaluator | Royal flush to high card evaluation |
-| Side pots | Main pot, side pot and multi-player all-in settlement |
-| Table management | 2-10 player tables, multi-table support and player state |
-| Equity calculation | Monte Carlo simulation and real-time equity reference |
-| Tournament extension | SNG, MTT, blind levels, registration and ranking |
-| Club extension | Private rooms, clubs, unions and agent hierarchy |
-| AI training | Reinforcement-learning and strategy-testing environment |
-| API integration | Web, mobile app, admin dashboard and operation system integration |
+Texas Hold'em poker engine source code project: a **C++** slice of a real-time multiplayer poker server built on the **TARS** micro-service framework. The repository contains the push service (`PushServer`), online player state management (`UserStateProcessor`), push and player-state protocols (`.tars`), game parameters and AI card encoding, plus the client protocol and scene asset index (`client/`).
 
-## Use Cases
+Use it as a **server base for an in-house poker platform**, an **architecture reference**, or a **starting point for second development**.
 
-- Complete Texas Hold'em poker solution
-- Poker club and private-table systems
-- Poker lobby game platforms
-- Texas Hold'em tournament platforms
-- Poker App / H5 / mini-program projects
-- AI poker bot training environments
-- Poker rule education and simulators
-- Poker equity calculator products
-- Overseas Texas Hold'em gaming platforms
+> **What the open-source repository covers (please read)**
+> What ships here under the MIT License is the **server skeleton, push protocol, player state management and client asset index**.
+> The full Texas Hold'em rule engine (dealing, betting rounds, all-in side-pot settlement, showdown comparison) and the complete Unity + XLua client project are part of the commercial build — they are **not** in this repository, and there is **no one-command demo**.
 
-## Suggested Repository Structure
+## Live documentation
+
+| Page | Contents |
+| --- | --- |
+| [Home](https://deepseek7878.github.io/texas-holdem-engine/) | Overview, scope, module map, FAQ |
+| [Features](https://deepseek7878.github.io/texas-holdem-engine/features.html) | Item-by-item comparison of the open-source slice and the full engine |
+| [Architecture](https://deepseek7878.github.io/texas-holdem-engine/architecture.html) | Server layers, message flow, complete directory layout |
+| [Deployment](https://deepseek7878.github.io/texas-holdem-engine/deployment.html) | TARS requirements, build steps, go-live checklist |
+| [FAQ](https://deepseek7878.github.io/texas-holdem-engine/faq.html) | Scope, licensing, second development, commercial terms |
+
+## Core modules
+
+| Module | Files | What it does |
+| --- | --- | --- |
+| Push service | `PushServer.cpp` / `PushServer.h` | TARS Application lifecycle: config reload, online-user cleanup, server update, daily reset, online user / robot queries |
+| Push implementation | `PushServantImp.h` | Assembles and dispatches downstream push messages |
+| Player state | `UserStateProcessor.h` | Player state machine, validation and synchronisation |
+| User info | `getuserinfo.cpp` / `getuserstatue.cpp` | Reads profile and online status |
+| Protocols | `PushProto.tars` `PushServant.tars` `UserStateProto.tars` | RPC interfaces, request and response structures |
+| Client protocols | `client/src/` `client/Proto/` | Lobby, table, club, tournament, chat and ranking protocol bytes with metadata |
+| Scenes & activities | `client/Scenes/` | Sign-in, tasks, room activity and ranking panel protocol indexes |
+| Game parameters | `gameparameter.h` | Game root object and room parameter entry point |
+| AI card model | `nndef.h` / `nndef.cpp` / `nnlogic.h` | Card encoding (suit, rank, jokers) and inference interfaces |
+| Infrastructure | `macros.h` `LogComm.h` `openlog.cpp` `Functor.h` `OuterFactoryImp.h` | Conversions, binary serialisation, logging, callback template, service factory |
+
+## Repository layout
 
 ```text
-core/                  # Poker rules and state machine
-server/                # Game server and room service
-api/                   # External API interface
-client-example/        # Client integration example
-admin/                 # Admin dashboard
-database/              # Schema and migrations
-config.example/        # Sanitized configuration examples
-scripts/               # Build, deployment and test helpers
-docs/                  # GitHub Pages product and technical documentation
-tests/                 # Automated tests and hand-evaluation cases
-.github/workflows/     # CI and GitHub Pages workflows
+texas-holdem-engine/
+├── PushServer.cpp / PushServer.h      # TARS push service: lifecycle & ops commands
+├── PushServantImp.h                  # Push service implementation
+├── PushProto.tars                    # Push protocol definition
+├── PushServant.tars                  # Push servant interface definition
+├── UserStateProcessor.h              # Player state processing & state machine
+├── UserStateProto.tars               # Player state protocol definition
+├── getuserinfo.cpp / .h              # User information query
+├── getuserstatue.cpp / .h            # User status query
+├── gameparameter.h                   # Game root object & room parameters
+├── nndef.cpp / nndef.h               # AI card encoding (suit / rank / joker)
+├── nnlogic.h                         # AI decision interfaces
+├── Functor.cpp / Functor.h           # Callback object template
+├── macros.h                          # Conversions, serialisation & logging macros
+├── LogComm.h / openlog.cpp           # Logging
+├── OuterFactoryImp.h                 # Service factory implementation
+├── makefile                          # TARS build script
+├── client/                           # Client protocol, scene & XLua asset indexes
+├── assets/Screenshots/               # Product screenshots
+└── docs/                             # GitHub Pages documentation site
 ```
 
-## Technical Highlights
+## Build notes
 
-- High-performance C++ / TARS-style service structure for real-time games
-- Complete Texas Hold'em state machine for maintainability and extension
-- Supports multi-player tables, side pots, all-in logic and hand comparison
-- Suitable for club rooms, unions, tournament events and AI training
-- Multilingual README, GitHub Pages, sitemap and robots files improve discoverability on GitHub, Google and Bing
+This repository is an **architecture and core code reference**; building it requires a local TARS framework and the `tarsproto` package:
 
+```bash
+# 1. Get the source
+git clone https://github.com/deepseek7878/texas-holdem-engine.git
+cd texas-holdem-engine
 
-## 📱 💰联系 | Contact
+# 2. Prepare dependencies (adjust paths for your environment)
+#    /usr/local/tars/cpp              -> TARS C++ framework
+#    /home/tarsproto/XGame           -> tarsproto package
+#    /usr/local/cpp_modules/wbl       -> wbl common library
+#    /usr/local/cpp_modules/protobuf  -> protobuf
 
+# 3. Build and deploy
+make -f makefile
+make xgame
+```
 
-📱 Telegram：@fox_lovemyself
+The makefile includes `Comm`, `ConfigServer`, `RouterServer`, `DBAgentServer`, `HallServer`, `LoginServer` and `PushServer` protocol and service definitions from `tarsproto`; without them the link step cannot complete. See [Deployment](https://deepseek7878.github.io/texas-holdem-engine/deployment.html).
 
+## Full engine capabilities (commercial build)
 
-📧 Email：lihongbo9414@gmail.com
+| Capability | Full engine |
+| --- | --- |
+| Texas Hold'em rules | Pre-flop / flop / turn / river / showdown, check, bet, call, raise, fold, all-in |
+| Pots & settlement | Main pot, side pots, multi-player all-in distribution and showdown comparison |
+| Hand evaluation & equity | 15 hand rankings, real-time Monte Carlo equity |
+| Tables & rooms | 2–10 seats, multi-table concurrency, private rooms (friend games) and club rooms |
+| Tournaments | SNG / MTT, blind level progression, registration, elimination and payout |
+| Club & alliance | Member invitations, agent hierarchy and operations dashboard |
+| Client | Full Unity + XLua client, hot update, multi-language |
 
-## 📱 实时演示 / Live Demo / 即時示範
+## Use cases
+
+- A server base for an in-house Texas Hold'em platform
+- Reference for poker club / alliance / private-room extensions
+- Protocol and integration reference on TARS + Protobuf
+- Teaching material for the Hold'em flow, side pots and showdown settlement
+- Card encoding and state structures for AI training environments
+- Migrating the C++ server skeleton to your own stack
+
+## FAQ
+
+**Can I build and run this as-is?**
+No. The makefile expects a local TARS framework and the `tarsproto` tree (Comm, ConfigServer, RouterServer, DBAgentServer, HallServer, LoginServer, PushServer), which are not part of this repository. Treat it as an architecture and core code reference.
+
+**Why is there no Hold'em rule engine in the repo?**
+The rule engine (dealing, betting rounds, side-pot settlement, showdown comparison) and the complete client project ship with the commercial build. The open-source part provides the matching server skeleton, push protocol and state management code.
+
+**Can I use the open-source part commercially?**
+The code in this repository is released under the MIT License and is free to use for study, research and second development. Full unencrypted source, commercial deployment licensing, technical support and custom development are provided separately, and any commercial deployment must satisfy the gambling, payment and minor-protection rules of the region where it runs.
+
+**Which Hold'em game flows are supported?**
+The commercial build covers the standard Texas Hold'em flow and betting actions, with SNG, MTT and club-room extension points.
+
+**What can I learn from it?**
+Real-time game server structure on the TARS micro-service framework, table event push, online player state and reconnect handling, Protobuf/.tars protocol design, and a practical server layering for an in-house poker platform.
+## 📱  Live Demo
 
 ![FCECCB0C93E7DDC2C04274DEE551FB24](https://github.com/user-attachments/assets/9885072d-c75d-4fd8-84e4-e8a65250e10d)
 ![牌桌1-9人](https://github.com/user-attachments/assets/adad8858-9ed3-4554-a00a-89f900636408)
----
+## Contact
+
+- Telegram: [@fox_lovemyself](https://t.me/fox_lovemyself)
+- Email: <lihongbo9414@gmail.com>
+
+Full unencrypted source, commercial deployment licensing, technical support and custom development are available through the contacts above.
+
+## License and compliance
+
+Code in this repository is released under the [MIT License](LICENSE). Before any commercial deployment, check the gambling, payment, minor-protection and data rules that apply in your region and add age and jurisdiction controls accordingly.
+
+## Related
+
+- [Documentation site](https://deepseek7878.github.io/texas-holdem-engine/)
+- [Issues and feedback](https://github.com/deepseek7878/texas-holdem-engine/issues)
